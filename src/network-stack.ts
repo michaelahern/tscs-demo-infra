@@ -115,8 +115,8 @@ export class TailscaleNetworkStack extends cdk.Stack {
         });
 
         const ecsTaskDefinition = new ecs.FargateTaskDefinition(this, 'TailscaleTask', {
-            cpu: 512,
-            memoryLimitMiB: 1024,
+            cpu: 256,
+            memoryLimitMiB: 512,
             runtimePlatform: {
                 cpuArchitecture: ecs.CpuArchitecture.ARM64,
                 operatingSystemFamily: ecs.OperatingSystemFamily.LINUX

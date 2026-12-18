@@ -17,6 +17,7 @@ export class TailscaleResourcesStack extends cdk.Stack {
                 name: 'id',
                 type: dynamodb.AttributeType.STRING
             },
+            billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
             tableName: `tscs-demo-table-${this.account}-${this.region}`,
             encryption: dynamodb.TableEncryption.AWS_MANAGED,
             removalPolicy: cdk.RemovalPolicy.DESTROY,
