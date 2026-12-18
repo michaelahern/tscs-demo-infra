@@ -111,7 +111,7 @@ export class TailscaleNetworkStack extends cdk.Stack {
 
         const ecsCluster = new ecs.Cluster(this, 'Cluster', {
             vpc: this.vpc,
-            containerInsightsV2: ecs.ContainerInsights.ENHANCED
+            containerInsightsV2: ecs.ContainerInsights.ENABLED
         });
 
         const ecsTaskDefinition = new ecs.FargateTaskDefinition(this, 'TailscaleTask', {
