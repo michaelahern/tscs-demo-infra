@@ -83,8 +83,10 @@ export class TailscaleResourcesStack extends cdk.Stack {
                 version: rds.AuroraPostgresEngineVersion.VER_17_5
             }),
             writer: rds.ClusterInstance.serverlessV2('PrimaryInstance', {}),
-            serverlessV2MinCapacity: 0.5,
+            serverlessV2MinCapacity: 0,
             serverlessV2MaxCapacity: 1,
+            // Idle instances pause after 5 minutes (AWS minimum / default) and resume on the next connection.
+            serverlessV2AutoPauseDuration: cdk.Duration.minutes(5),
             vpc: networkStack.vpc,
             securityGroups: [rdsSecurityGroup],
             vpcSubnets: {
