@@ -96,8 +96,8 @@ export class TailscaleResourcesStack extends cdk.Stack {
             removalPolicy: cdk.RemovalPolicy.DESTROY,
             enableDataApi: true,
             iamAuthentication: true,
-            databaseInsightsMode: rds.DatabaseInsightsMode.ADVANCED,
-            performanceInsightRetention: rds.PerformanceInsightRetention.MONTHS_15
+            databaseInsightsMode: rds.DatabaseInsightsMode.STANDARD,
+            performanceInsightRetention: rds.PerformanceInsightRetention.DEFAULT
         });
 
         new s3.Bucket(this, 'S3Bucket', {
